@@ -125,15 +125,11 @@ h1, h2, h3, p, figure { margin: 0; }
 .post__burst { position: absolute; left: 40%; top: 92%; width: 0; height: 0; pointer-events: none; }
 .post__burst i { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; font-style: normal; color: #FF1A2D; animation: fly 1s var(--ease) forwards; }
 .post__burst i::before { content: "♥"; font-size: 18px; line-height: 16px; }
-.post__hint {
   position: absolute; z-index: 2; bottom: 6%; left: 50%; transform: translateX(-125%);
   background: #fff; color: var(--blue); border-radius: 999px; padding: 7px 14px;
   font: 500 13px/1 var(--font-ui); letter-spacing: -.02em; white-space: nowrap; pointer-events: none;
   box-shadow: 0 10px 30px rgba(0, 0, 40, .25); opacity: 0; transition: opacity .5s var(--ease);
 }
-.post__hint::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; background: #fff; transform: translateY(-50%) rotate(45deg); border-radius: 2px; }
-.post.is-hinting .post__hint { opacity: 1; animation: bob 2.4s ease-in-out infinite; }
-.post.is-liked .post__hint { opacity: 0; animation: none; }
 @media (hover: hover) {
   .post__card:hover { animation-play-state: paused; }
   .post__card img { transition: transform .5s var(--ease); }
@@ -157,15 +153,12 @@ h1, h2, h3, p, figure { margin: 0; }
   .hero__tag { position: absolute; left: calc(var(--x) + var(--w) * .0357); top: 19.37svh; margin: 0; flex-wrap: nowrap; gap: 1.6vw; font-size: clamp(13px, min(calc(var(--w) * .016), 2.46svh), 30px); }
   .post { position: absolute; left: calc(var(--x) + var(--w) * .4848); top: 15.48svh; height: 42.46svh; margin: 0; display: block; }
   .post__card { height: 100%; max-height: none; }
-  .post__hint { left: auto; right: 100%; transform: translateX(-14px); bottom: 5%; font-size: clamp(12px, 1.6svh, 15px); }
   .hero__title { position: absolute; left: calc(var(--x) + var(--w) * .0456); top: 59.16svh; right: var(--x); margin: 0; font-size: min(calc(var(--w) * .0514), 7.9svh); line-height: 1.5; }
   .hero__cta { position: absolute; left: calc(var(--x) + var(--w) * .121); width: calc(var(--w) * .758); top: 84.2svh; height: 9.27svh; min-height: 0; max-height: none; font-size: min(calc(var(--w) * .0265), 4.07svh); }
 }
 /* Телефон и планшет: точки тише, подсказка — над панелью действий карточки */
 @media not ((min-width: 900px) and (min-aspect-ratio: 6/5)) {
   .hero.dots { --dot-c: rgba(255, 255, 255, .38); --r: 1.8px; }
-  .post__hint { bottom: 13%; transform: translateX(-50%); }
-  .post__hint::after { right: auto; left: 50%; top: auto; bottom: -5px; transform: translateX(-50%) rotate(45deg); }
 }
 
 /* ---------------- Бегущая строка ---------------- */

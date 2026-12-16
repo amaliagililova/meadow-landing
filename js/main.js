@@ -5,7 +5,9 @@
   /* ---------- Настройки ---------- */
   const CONFIG = {
     // Куда отправляются заявки. FormSubmit пересылает их письмом на указанный адрес.
-    formEndpoint: 'https://formsubmit.co/ajax/leyasolomonova@gmail.com',
+    formEndpoint: 'https://formsubmit.co/ajax/amaliagililova@gmail.com',
+    // Запасной путь — обычная отправка формы в скрытый iframe (работает без CORS).
+    formAction: 'https://formsubmit.co/amaliagililova@gmail.com',
     telegram: 'https://t.me/yesfashion1',
   };
 
@@ -67,7 +69,6 @@
     store.set(LIKED, on ? '1' : '0');
     if (navigator.vibrate && on) navigator.vibrate(12);
   });
-  if (!post.classList.contains('is-liked')) setTimeout(() => post.classList.add('is-hinting'), 2600);
 
   /* ---------- Манифест: логотип в стиле DVD-заставки ---------- */
   const section = $('#manifest');
@@ -304,16 +305,44 @@
       const list = JSON.parse(store.get('meadow-leads') || '[]'); list.push(payload); store.set('meadow-leads', JSON.stringify(list));
       return;
     }
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
-    const res = await fetch(CONFIG.formEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: ctrl.signal,
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      const res = await fetch(CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && String(data.success) !== 'false') return;
+      // FormSubmit отвечает success:false, пока адрес не подтверждён, — это не ошибка посетителя
+      if (/activat/i.test(data.message || '')) { console.info('FormSubmit:', data.message); return; }
+      throw new Error(data.message || 'HTTP ' + res.status);
+    } catch (err) {
+      console.warn('AJAX-отправка не прошла, отправляю обычной формой:', err);
+      await postViaIframe(payload);
+    }
+  }
+
+  // Обычный POST формы в скрытый iframe: не зависит от CORS и блокировщиков fetch
+  function postViaIframe(payload) {
+    return new Promise(resolve => {
+      const name = 'fs-' + Date.now();
+      const frame = document.createElement('iframe');
+      frame.name = name; frame.hidden = true; frame.setAttribute('aria-hidden', 'true');
+      const f = document.createElement('form');
+      f.method = 'POST'; f.action = CONFIG.formAction; f.target = name; f.hidden = true;
+      Object.entries(payload).forEach(([k, v]) => {
+        const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i);
+      });
+      const done = () => { resolve(); setTimeout(() => { frame.remove(); f.remove(); }, 2000); };
+      frame.addEventListener('load', done, { once: true });
+      setTimeout(done, 6000);
+      document.body.append(frame, f);
+      f.submit();
     });
-    clearTimeout(timer);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
   }
 
   form.addEventListener('submit', async e => {
