@@ -4,7 +4,6 @@
 
   /* ---------- Настройки ---------- */
   const CONFIG = {
-    // Куда отправляются заявки. FormSubmit пересылает их письмом на указанный адрес.
     // Заявки принимает Formspree и пересылает письмом на amaliagililova@gmail.com
     formEndpoint: 'https://formspree.io/f/xoewlkqq',
     telegram: 'https://t.me/yesfashion1',
