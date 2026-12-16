@@ -327,6 +327,7 @@
       const where = { mail: 'На почту', tel: 'На номер', tg: 'В Телеграм' }[contact.type];
       $('#doneTitle').innerHTML = `${where} <mark>${escapeHTML(contact.value)}</mark> будет отправлено приглашение`;
       box.classList.add('is-sent');
+      if (typeof window.ym === 'function') window.ym(115148371, 'reachGoal', 'lead', { type: contact.type }); // цель в Метрике
       form.reset(); hint.textContent = HINT;
       $('#doneClose').focus({ preventScroll: true });
       $$('.hero__cta, .final__cta .btn').forEach(b => { b.firstChild.textContent = 'Ты в списке ✓ '; });
