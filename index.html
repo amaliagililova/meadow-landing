@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>meadow lending hse</title>
+  <meta name="description" content="MEAD OW. — открытая платформа для разговоров о моде. Меньше скроллинга, больше размышлений. Оставь контакт и получи приглашение одним из первых.">
+  <meta name="theme-color" content="#0016D8">
+  <meta property="og:title" content="MEAD OW. — развивай собственный вкус, а не следуй чужому">
+  <meta property="og:description" content="Открытая платформа для разговоров о моде. Присоединяйся первым.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230016D8'/%3E%3Ctext x='6' y='44' font-family='Helvetica,Arial' font-size='30' fill='white'%3EOW.%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/post-card.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="nav" id="nav" aria-label="Основное меню">
+    <a class="nav__logo" href="#top">MEAD&nbsp; OW.</a>
+    <ul class="nav__links">
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#features">Преимущества</a></li>
+      <li><a href="https://t.me/yesfashion1" target="_blank" rel="noopener">ТГ канал</a></li>
+    </ul>
+    <button class="btn btn--blue nav__cta" type="button" data-join>Присоединиться</button>
+  </nav>
+
+  <main>
+    <!-- Первый экран -->
+    <header class="hero dots" id="top">
+      <h1 class="hero__logo" aria-label="MEAD OW."><span>MEAD</span><span>OW.</span></h1>
+      <p class="hero__tag"><span>Меньше скроллинга</span><span>Больше размышлений<i aria-hidden="true">///</i></span></p>
+
+      <div class="post" id="post">
+        <button class="post__card" id="postCard" type="button" aria-label="Поставить лайк посту">
+          <img src="assets/post-card.webp" alt="Пример поста на платформе: «i think» и чёрно-белое фото мужчины в чёрном пиджаке" width="688" height="842" fetchpriority="high">
+          <span class="post__count" id="likeCount" aria-live="polite">+999k</span>
+          <span class="post__heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h2c.8-1.3 2.2-2.5 4.4-2.5 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          </span>
+          <span class="post__burst" id="burst" aria-hidden="true"></span>
+        </button>
+        <span class="post__hint" id="likeHint" aria-hidden="true">поставь лайк</span>
+      </div>
+
+      <h2 class="hero__title">
+        <span class="line"><span>Развивай <u>собственный вкус,</u></span></span>
+        <span class="line"><span>а не следуй чужому.</span></span>
+      </h2>
+      <button class="btn btn--white hero__cta" type="button" data-join>Присоединиться <span class="arrow" aria-hidden="true">→</span></button>
+    </header>
+
+    <!-- Бегущая строка -->
+    <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+
+    <!-- О нас -->
+    <section class="about dots" id="about">
+      <div class="about__grid">
+        <p class="about__lead reveal">Это открытая платформа, которая объединяет людей, интересующихся модой, с разным опытом, знаниями и интересами.</p>
+        <ul class="about__acts reveal">
+          <li><a href="#features" data-tab="1">Делись собственными мыслями</a></li>
+          <li><a href="#features" data-tab="0">Публикуй исследования</a></li>
+          <li><a href="#features" data-tab="1">Обменивайся мнениями</a></li>
+          <li><a href="#features" data-tab="2">и открывай новые темы.</a></li>
+        </ul>
+        <figure class="about__media reveal">
+          <video src="assets/archive.mp4" poster="assets/archive-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Фрагмент показа: модель в шляпе и очках с логотипами на линзах"></video>
+          <figcaption>архив показа</figcaption>
+        </figure>
+        <h2 class="about__opinion reveal">Твоё мнение —<br>формирует <span class="mark">моду</span></h2>
+      </div>
+    </section>
+
+    <!-- Манифест с прыгающим логотипом -->
+    <section class="manifest dots" id="manifest">
+      <div class="manifest__logo" id="bouncer" aria-hidden="true">OW.</div>
+      <div class="manifest__text reveal">
+        <p>Мы не задаём единую повестку и не предлагаем готовое представление о моде.</p>
+        <p>Бренд строится на <span class="hl">разнообразии точек зрения,</span> свободе самовыражения и совместном поиске новых смыслов.</p>
+        <p>Каждый пользователь привносит в платформу что-то своё, постепенно формируя общее пространство независимой модной культуры.</p>
+        <small>Логотип можно поймать и бросить · попаданий в угол: <b id="corners">0</b></small>
+      </div>
+    </section>
+
+    <!-- Интерфейс платформы -->
+    <section class="features dots" id="features" aria-label="Возможности платформы">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab is-active" role="tab" id="tab-0" aria-controls="panel" aria-selected="true" data-i="0">
+          <span class="tab__bar"></span><span class="tab__label" data-short="Насмотренность">Развивай свою насмотренность</span>
+        </button>
+        <button class="tab" role="tab" id="tab-1" aria-controls="panel" aria-selected="false" tabindex="-1" data-i="1">
+          <span class="tab__bar"></span><span class="tab__label" data-short="Мнение">Делись мнением и создай стиль</span>
+        </button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="panel" aria-selected="false" tabindex="-1" data-i="2">
+          <span class="tab__bar"></span><span class="tab__label" data-short="Бренд">Создай бренд из своего имени</span>
+        </button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0"></div>
+    </section>
+
+    <!-- Финал -->
+    <section class="final dots" id="join">
+      <h2 class="final__title">
+        <span class="final__a reveal">Меньше скроллинга</span>
+        <span class="final__b reveal">Больше размышлений</span>
+      </h2>
+      <div class="final__cta reveal"><button class="btn btn--blue btn--big" type="button" data-join>Стать частью <span class="arrow" aria-hidden="true">→</span></button></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="tg">
+    <span class="footer__logo">MEAD&nbsp; OW.</span>
+    <a class="btn btn--white footer__tg" href="https://t.me/yesfashion1" target="_blank" rel="noopener">Подписаться на Телеграм</a>
+    <small>© 2026 MEAD OW. — независимая платформа о моде</small>
+  </footer>
+
+  <!-- Всплывающая форма -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalBox">
+      <p class="modal__logo">MEAD&nbsp; OW.</p>
+      <button class="modal__close" type="button" id="modalClose" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+
+      <form class="form" id="form" novalidate>
+        <h2 class="modal__title" id="modalTitle">Открывай то, о чём не рассказывают в привычной ленте</h2>
+        <div class="field" id="field">
+          <label class="sr" for="contact">Телеграм, номер или почта</label>
+          <input id="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="@тг, номер или почта" aria-describedby="hint" required>
+          <span class="field__hint" id="hint">Пришлём приглашение, как только откроем доступ</span>
+        </div>
+        <input class="sr" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" id="agree" required><span>Согласен(на) на обработку персональных данных и получение приглашения</span></label>
+        <button class="btn btn--blue form__send" type="submit" id="send"><span class="spinner" aria-hidden="true"></span><span id="sendText">Быть первым</span></button>
+      </form>
+
+      <div class="done" id="done" aria-live="polite">
+        <h2 class="modal__title" id="doneTitle"></h2>
+        <p class="done__note">Ты в списке первых. А пока — загляни в наш телеграм-канал.</p>
+        <div class="done__row">
+          <a class="btn btn--blue" href="https://t.me/yesfashion1" target="_blank" rel="noopener">Открыть Телеграм</a>
+          <button class="btn btn--grey" type="button" id="doneClose">Вернуться на сайт</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
